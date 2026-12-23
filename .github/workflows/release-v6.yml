@@ -42,7 +42,7 @@ env:
 
 jobs:
   rainbond-unit-test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout repository
         if: ${{ github.event.inputs.build-who == 'all' || github.event.inputs.build-who == 'region' }}
@@ -274,7 +274,7 @@ jobs:
             registry.cn-hangzhou.aliyuncs.com/goodrain/rainbond:${{ env.VERSION }}${{ env.IS_MULTI_ARCH == 'true' && format('-{0}', matrix.arch) || '' }}
 
   multi-arch-manifest:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [rainbond-region, rainbond-operator, rainbond-ui, rainbond-allinone]
     if: github.event.inputs.platforms == 'linux/amd64,linux/arm64'
     environment: release-v6
