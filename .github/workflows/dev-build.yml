@@ -67,7 +67,7 @@ jobs:
   # 0. Go 单测（仅 region/all，且 run-unit-test=true 时）
   # ---------------------------------------------------------------------------
   rainbond-unit-test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Resolve rainbond ref
         id: ref
@@ -112,7 +112,7 @@ jobs:
   # ---------------------------------------------------------------------------
   rainbond-region:
     needs: rainbond-unit-test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: release-v6   # 复用现有 environment 以读取 DOCKER/Aliyun secrets
     strategy:
       matrix:
@@ -179,7 +179,7 @@ jobs:
   # ---------------------------------------------------------------------------
   rainbond-operator:
     needs: rainbond-unit-test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: release-v6
     if: ${{ github.event.inputs.build-who == 'all' || github.event.inputs.build-who == 'operator' }}
     steps:
@@ -234,7 +234,7 @@ jobs:
   # ---------------------------------------------------------------------------
   rainbond-ui:
     needs: rainbond-unit-test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: release-v6
     if: ${{ (github.event.inputs.build-who == 'all' || github.event.inputs.build-who == 'console') && github.event.inputs.ui-branch != '' }}
     steps:
@@ -283,7 +283,7 @@ jobs:
   # ---------------------------------------------------------------------------
   rainbond-allinone:
     needs: [rainbond-unit-test, rainbond-ui]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: release-v6
     if: ${{ always() && needs.rainbond-ui.result != 'failure' && (github.event.inputs.build-who == 'all' || github.event.inputs.build-who == 'console') }}
     steps:

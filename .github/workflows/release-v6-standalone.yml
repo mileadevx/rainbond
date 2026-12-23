@@ -24,7 +24,7 @@ env:
   
 jobs:
   standalone:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: release-v6
     steps:
       - name: Checkout repository

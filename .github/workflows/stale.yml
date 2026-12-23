@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   send-stale-message:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: github.event.label.name == 'stale'
     steps:
       - name: Send stale message
@@ -46,7 +46,7 @@ jobs:
             });
 
   scheduled-stale-check:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: github.event_name == 'schedule'
     steps:
       - name: Run scheduled stale check

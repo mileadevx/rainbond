@@ -25,7 +25,7 @@ env:
   
 jobs:
   builder:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: release-v6
     steps:
       - name: Checkout repository
@@ -74,7 +74,7 @@ jobs:
             registry.cn-hangzhou.aliyuncs.com/goodrain/builder:${{ env.VERSION }}
 
   runner:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: release-v6
     steps:
       - name: Checkout repository
