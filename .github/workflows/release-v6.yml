@@ -42,7 +42,7 @@ env:
 
 jobs:
   rainbond-unit-test:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Checkout repository
         if: ${{ github.event.inputs.build-who == 'all' || github.event.inputs.build-who == 'region' }}
@@ -77,7 +77,7 @@ jobs:
 
   rainbond-region:
     needs: rainbond-unit-test
-    runs-on: ${{ matrix.arch == 'amd64' && 'self-hosted' || 'ubuntu-24.04-arm' }}
+    runs-on: ${{ matrix.arch == 'amd64' && (vars.CI_LINUX_RUNNER || 'ubuntu-latest') || (vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || 'ubuntu-24.04-arm') }}
     environment: release-v6
     strategy:
       matrix:
@@ -135,7 +135,7 @@ jobs:
 
   rainbond-operator:
     needs: rainbond-unit-test
-    runs-on: ${{ matrix.arch == 'amd64' && 'self-hosted' || 'ubuntu-24.04-arm' }}
+    runs-on: ${{ matrix.arch == 'amd64' && (vars.CI_LINUX_RUNNER || 'ubuntu-latest') || (vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || 'ubuntu-24.04-arm') }}
     environment: release-v6
     strategy:
       matrix:
@@ -179,7 +179,7 @@ jobs:
             registry.cn-hangzhou.aliyuncs.com/goodrain/rainbond-operator:${{ env.VERSION }}${{ env.IS_MULTI_ARCH == 'true' && format('-{0}', matrix.arch) || '' }}
   rainbond-ui:
     needs: rainbond-unit-test
-    runs-on: ${{ matrix.arch == 'amd64' && 'self-hosted' || 'ubuntu-24.04-arm' }}
+    runs-on: ${{ matrix.arch == 'amd64' && (vars.CI_LINUX_RUNNER || 'ubuntu-latest') || (vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || 'ubuntu-24.04-arm') }}
     environment: release-v6
     strategy:
       matrix:
@@ -214,7 +214,7 @@ jobs:
             rainbond/rainbond-ui:${{ env.VERSION }}${{ env.IS_MULTI_ARCH == 'true' && format('-{0}', matrix.arch) || '' }}
   
   rainbond-allinone:
-    runs-on: ${{ matrix.arch == 'amd64' && 'self-hosted' || 'ubuntu-24.04-arm' }}
+    runs-on: ${{ matrix.arch == 'amd64' && (vars.CI_LINUX_RUNNER || 'ubuntu-latest') || (vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2404-arm' || 'ubuntu-24.04-arm') }}
     needs: [rainbond-unit-test, rainbond-ui]
     environment: release-v6
     strategy:
@@ -274,7 +274,7 @@ jobs:
             registry.cn-hangzhou.aliyuncs.com/goodrain/rainbond:${{ env.VERSION }}${{ env.IS_MULTI_ARCH == 'true' && format('-{0}', matrix.arch) || '' }}
 
   multi-arch-manifest:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     needs: [rainbond-region, rainbond-operator, rainbond-ui, rainbond-allinone]
     if: github.event.inputs.platforms == 'linux/amd64,linux/arm64'
     environment: release-v6
